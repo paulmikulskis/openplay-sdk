@@ -1,0 +1,77 @@
+{
+  "name": "openplay-sdk",
+  "version": "0.1.0",
+  "description": "Type-safe TypeScript SDK for the OpenPlay Music API",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/src/types/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/index.d.ts",
+      "default": "./dist/src/schemas/index.js"
+    },
+    "./sdk": {
+      "types": "./dist/sdk/index.d.ts",
+      "default": "./dist/src/sdk/index.js"
+    },
+    "./webhooks": {
+      "types": "./dist/webhooks/index.d.ts",
+      "default": "./dist/src/webhooks/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "openplay",
+    "music",
+    "api",
+    "sdk",
+    "typescript",
+    "music-distribution",
+    "music-publishing",
+    "rights-management",
+    "label",
+    "artist",
+    "release",
+    "track",
+    "vers1ons"
+  ],
+  "author": "Paul Mikulskis <mikulskisp@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulmikulskis/openplay-sdk"
+  },
+  "homepage": "https://github.com/paulmikulskis/openplay-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/paulmikulskis/openplay-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && esbuild $(find src -name '*.ts' ! -name '*.test.ts') --outdir=dist/src --format=esm --platform=node && tsc --declaration --emitDeclarationOnly --outDir dist",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build"
+  },
+  "peerDependencies": {
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.1",
+    "esbuild": "^0.25.5",
+    "typescript": "5.7.2",
+    "vitest": "2.1.4",
+    "zod": "^3.24.4"
+  }
+}
